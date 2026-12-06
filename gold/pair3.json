@@ -1,0 +1,21 @@
+{
+  "pair_id": "udhani-pair3",
+  "domain": "computer science (LLM scaling and evaluation)",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, et al.",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2304.15004"
+  },
+  "conflicting_claim": "Large language models show emergent abilities: performance on certain tasks stays near random and then jumps sharply and unpredictably once model scale passes a threshold.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Section 3, Figure 2 and Table 1: eight few-shot tasks where performance is near random until a scale threshold, e.g. GPT-3 arithmetic jumps at about 2*10^22 training FLOPs (13B parameters), MMLU only above ~10^23 FLOPs. Section 5.1 and Appendix A.2 consider the metric explanation but call it 'at best an incomplete explanation', because emergence also appears under partial-credit metrics and on classification tasks.",
+  "evidence_b": "Section 2 and Figure 2: a mathematical model in which per-token error falls smoothly but exact-match accuracy (~p^L) looks sharp. Section 3, Figures 3-4: for the same InstructGPT/GPT-3 outputs on arithmetic, switching from Accuracy to Token Edit Distance, or adding more test data, gives smooth, predictable curves. Section 4, Figure 5: >92% of claimed BIG-Bench emergent abilities appear under Multiple Choice Grade or Exact String Match; Figure 6: LaMDA's emergence disappears under Brier Score.",
+  "explanation": "Both papers look at the same scaling curves but disagree on what they mean. Paper A defines emergence by sharp, unpredictable jumps in the reported downstream metric and treats them as a real property of scale. Paper B argues the jumps come from the researcher's choice of nonlinear or discontinuous metrics and too little test data, and that the underlying ability improves smoothly. The conflict depends on how 'emergence' is measured rather than on contradictory data, so it is a definition/scope mismatch; Paper A already flags the metric issue but considers it insufficient."
+}

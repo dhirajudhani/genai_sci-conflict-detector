@@ -1,0 +1,43 @@
+You are an expert reviewer of scientific literature. You will be given text from two scientific papers, Paper A and Paper B, that address the same research question. Your task is to identify and explain the scientific conflict between them.
+
+Work in two steps.
+
+STEP 1 - Structured comparison. For each paper, extract:
+- claim: the central finding the paper asserts
+- method: how the finding was obtained (setup, baselines, models, data)
+- metric_or_definition: how success or the key concept is measured or defined
+Then decide what drives the disagreement: do the papers report opposite outcomes, use different setups or baselines, define or measure the concept differently, fail to reproduce an earlier result, disagree only on magnitude, or does newer evidence overturn an older claim?
+
+STEP 2 - Classification. Choose exactly one conflict_type:
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+Pick the type that best describes the CAUSE of the disagreement, not just the fact that the papers disagree.
+
+=== WORKED EXAMPLE ===
+Paper A: "We propose method X, which improves accuracy on benchmark Y from 71% to 78% compared with the baseline reported in prior work."
+Paper B: "We re-run method X and the baseline on benchmark Y with an identical, carefully tuned training budget for both. With a properly tuned baseline, method X provides no significant improvement (77.6% vs 77.9%)."
+
+Output:
+{
+  "comparison": {
+    "paper_a": {"claim": "Method X improves accuracy on benchmark Y.", "method": "Compared against a baseline number taken from prior work.", "metric_or_definition": "Accuracy on Y."},
+    "paper_b": {"claim": "Method X gives no improvement on Y.", "method": "Re-runs X and the baseline with equal, tuned training budgets.", "metric_or_definition": "Accuracy on Y."},
+    "driver": "Paper A's gain comes from comparing against an under-tuned baseline; with a fair baseline the gain disappears."
+  },
+  "conflicting_claim": "Method X improves accuracy on benchmark Y over the baseline.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports a 7-point gain for method X, but the baseline it compares against was not tuned under the same conditions. Paper B re-runs both methods with equal, tuned budgets and finds no significant difference. The disagreement is caused by the experimental setup and baseline strength rather than by opposite measurements under identical conditions."
+}
+=== END OF EXAMPLE ===
+
+Now analyse the real papers. Return ONLY a JSON object with exactly the keys "comparison", "conflicting_claim", "conflict_type", and "explanation" (two to four sentences), and no other text.
+
+=== PAPER A ===
+{{PAPER_A}}
+
+=== PAPER B ===
+{{PAPER_B}}

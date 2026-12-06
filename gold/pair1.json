@@ -1,0 +1,21 @@
+{
+  "pair_id": "udhani-pair1",
+  "domain": "computer science / cognitive science (LLM evaluation)",
+  "paper_a": {
+    "title": "Theory of Mind May Have Spontaneously Emerged in Large Language Models",
+    "authors": "Michal Kosinski",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.02083v3"
+  },
+  "paper_b": {
+    "title": "Large Language Models Fail on Trivial Alterations to Theory-of-Mind Tasks",
+    "authors": "Tomer D. Ullman",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.08399"
+  },
+  "conflicting_claim": "Recent large language models (GPT-3.5 / GPT-4) solve classic false-belief tasks, which indicates that a Theory-of-Mind-like ability has spontaneously emerged in them.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Study 3 and Figure 3: across 40 bespoke false-belief tasks (20 Unexpected Contents, 20 Unexpected Transfer), GPT-3.5 (text-davinci-003) solved 95% of transfer and 85% of contents tasks, GPT-4 solved 100% and 90%; Studies 1-2 (Prompts 1.2/2.2) show P(chocolate)=99% and P(basket)=98% for the protagonist's false belief. Discussion argues ToM likely emerged as a by-product of language ability.",
+  "evidence_b": "Sections 2.1-2.2 and Figures 1-2: using the same vignettes, prompts and model (GPT-3.5), small principle-preserving variations flip the result, e.g. transparent bag (1A) still gives P(chocolate)=95%, Sam cannot read (1B) P(chocolate)=98%, Sam wrote the label herself (1D) P(chocolate)=87%, and asking about Mark who moved the cat (2D) gives P(basket)=99%. Section 3 concludes ToM has 'probably not' emerged.",
+  "explanation": "Paper A treats high success on standard false-belief vignettes as evidence that LLMs have acquired a ToM-like ability. Paper B re-tests the same model on trivially altered versions of the same vignettes and shows the model fails whenever the surface pattern of the classic task no longer matches the correct answer, arguing that the original successes reflect pattern matching rather than robust mental-state reasoning. The disagreement is therefore about whether the reported results support the ToM claim: one paper reports success, the other reports systematic failure on the same tasks. It also has a methodological component, since Paper B argues that outlying failures should outweigh average success rates."
+}

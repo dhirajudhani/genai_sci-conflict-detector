@@ -1,0 +1,21 @@
+{
+  "pair_id": "udhani-pair2",
+  "domain": "computer science (LLM reasoning, multi-agent systems)",
+  "paper_a": {
+    "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+    "authors": "Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, Igor Mordatch",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2305.14325"
+  },
+  "paper_b": {
+    "title": "Rethinking the Bounds of LLM Reasoning: Are Multi-Agent Discussions the Key?",
+    "authors": "Qineng Wang, Zihao Wang, Ying Su, Hanghang Tong, Yangqiu Song",
+    "year": 2024,
+    "doi_or_url": "https://doi.org/10.18653/v1/2024.acl-long.331"
+  },
+  "conflicting_claim": "Multi-agent debate/discussion between LLM instances improves reasoning performance over a single LLM agent.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3.1, Table 1 (gpt-3.5-turbo, 3 agents, 2 rounds, zero-shot prompts): debate reaches 81.8% on arithmetic vs 67.0% single agent and 72.1% reflection; 85.0% vs 77.0% on GSM8K; chess pawn score 122.9 vs 91.4. Table 2: biographies 73.8 vs 66.0, MMLU 71.1 vs 63.9. Baselines are evaluated 'in a zero-shot setting' (Section 3.1).",
+  "evidence_b": "Section 5, Tables 1-2 (ChatGPT-3.5, ECQA/GSM8K/FOLIO-wiki): with a task-specific demonstration, a single agent averages 75.63% vs 73.88% for Debate (3 agents) and 74.46% for CMD (6 agents); on GSM8K with demonstration the single agent scores 83.00% vs Debate 81.00%. Without demonstrations, Debate (71.67%) does beat the single agent (67.41%). Table 3 confirms the pattern with Gemini Pro and Bard.",
+  "explanation": "Paper A shows debate beating single-agent baselines, but those baselines use zero-shot prompts without demonstrations. Paper B re-evaluates the claim with stronger single-agent prompts and finds that a single agent with a demonstration matches or beats existing discussion frameworks, while debate only helps when no demonstration is given. The disagreement is caused by the strength of the baseline and prompt setup, not by a contradiction in the raw measurements, so it is a methodological disagreement."
+}
