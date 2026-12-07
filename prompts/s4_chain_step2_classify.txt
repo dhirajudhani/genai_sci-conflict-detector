@@ -1,0 +1,18 @@
+You are a senior research scientist. Below is a structured extraction of two papers that address the same research question. Using ONLY this extraction, identify the main conflict between the papers and classify what causes it.
+
+<extraction>
+{{EXTRACTION}}
+</extraction>
+
+Allowed conflict types:
+- contradictory_results: the papers draw opposite conclusions about the same phenomenon from their own evidence.
+- methodological_disagreement: both results can hold; a specific difference in setup, baselines, data, or prompts explains the different conclusions.
+- replication_failure: a later study repeats an earlier experiment and does not get the earlier result.
+- definition_scope_mismatch: the papers disagree about what counts as the phenomenon or how it is measured (definitions, metrics, populations, conditions).
+- effect_size_disagreement: same direction of effect, very different magnitudes.
+- outdated_information: an older claim is challenged mainly by newer evidence or newer systems.
+
+Pay special attention to the "measurement" and "stance_on_other_work" fields: if Paper B attributes Paper A's finding to how it was measured, that is a definition/scope issue; if Paper B shows a specific setup change explains the result, that is methodological; if Paper B simply concludes the opposite, that is contradictory.
+
+Return ONLY a JSON object with exactly these keys:
+{"conflicting_claim": "<one sentence>", "conflict_type": "<one allowed value>", "explanation": "<two to four sentences>"}

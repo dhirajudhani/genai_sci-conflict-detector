@@ -1,0 +1,30 @@
+{
+  "pair_id": "pair1",
+  "strategy": "s2_structured_fewshot",
+  "model": "claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": "main",
+      "raw_response": "{\n  \"comparison\": {\n    \"paper_a\": {\n      \"claim\": \"Theory-of-mind-like ability appears to have spontaneously emerged in GPT-3 and later models, with GPT-4 solving about 95% of false-belief tasks.\",\n      \"method\": \"Tested several language models on 40 classic false-belief tasks of the kind used with humans, and compared the success rates with children's performance by age.\",\n      \"metric_or_definition\": \"Proportion of false-belief tasks solved, treated as evidence of ToM and mapped onto the developmental level of children.\"\n    },\n    \"paper_b\": {\n      \"claim\": \"LLMs fail on trivial alterations of ToM tasks that preserve the ToM principles, so the apparent success is not robust evidence of ToM.\",\n      \"method\": \"Took the false-belief tasks cited as a success case and modified them slightly, for example by making the container transparent or changing who knows what, then tested GPT-3.5 on the variants.\",\n      \"metric_or_definition\": \"Correct belief attribution on perturbed task variants, with outlying failures weighted above average success rates.\"\n    },\n    \"driver\": \"Paper A judges ToM by average success on standard, canonical false-belief tasks. Paper B judges it by robustness to small alterations and counts failures on those variants as decisive. The two evaluation setups and standards of evidence differ.\"\n  },\n  \"conflicting_claim\": \"High success on standard false-belief tasks shows that LLMs have acquired theory-of-mind-like ability.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A reports that LLMs solve 90–95% of canonical false-belief tasks and reads this as emergent ToM. Paper B runs small variants of the same tasks that preserve the ToM logic, finds that the models fail on them, and argues that the original success reflects shallow pattern matching. The conclusions diverge because of the test setup (standard vs. perturbed tasks) and the evaluation criterion (average accuracy vs. robustness to outliers), not because the two papers measure the same tasks and get opposite results.\"\n}"
+    }
+  ],
+  "output": {
+    "conflicting_claim": "High success on standard false-belief tasks shows that LLMs have acquired theory-of-mind-like ability.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A reports that LLMs solve 90–95% of canonical false-belief tasks and reads this as emergent ToM. Paper B runs small variants of the same tasks that preserve the ToM logic, finds that the models fail on them, and argues that the original success reflects shallow pattern matching. The conclusions diverge because of the test setup (standard vs. perturbed tasks) and the evaluation criterion (average accuracy vs. robustness to outliers), not because the two papers measure the same tasks and get opposite results."
+  },
+  "comparison": {
+    "paper_a": {
+      "claim": "Theory-of-mind-like ability appears to have spontaneously emerged in GPT-3 and later models, with GPT-4 solving about 95% of false-belief tasks.",
+      "method": "Tested several language models on 40 classic false-belief tasks of the kind used with humans, and compared the success rates with children's performance by age.",
+      "metric_or_definition": "Proportion of false-belief tasks solved, treated as evidence of ToM and mapped onto the developmental level of children."
+    },
+    "paper_b": {
+      "claim": "LLMs fail on trivial alterations of ToM tasks that preserve the ToM principles, so the apparent success is not robust evidence of ToM.",
+      "method": "Took the false-belief tasks cited as a success case and modified them slightly, for example by making the container transparent or changing who knows what, then tested GPT-3.5 on the variants.",
+      "metric_or_definition": "Correct belief attribution on perturbed task variants, with outlying failures weighted above average success rates."
+    },
+    "driver": "Paper A judges ToM by average success on standard, canonical false-belief tasks. Paper B judges it by robustness to small alterations and counts failures on those variants as decisive. The two evaluation setups and standards of evidence differ."
+  },
+  "valid_conflict_type": true
+}

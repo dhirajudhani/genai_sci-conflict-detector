@@ -29,6 +29,11 @@ outputs/     model outputs, one JSON per pair and strategy
 
 - **S1, zero-shot:** a direct instruction with the list of conflict types; the model returns the three JSON fields.
 - **S2, structured + one-shot:** the model first fills in a structured comparison (claim, method, metric/definition for each paper, plus what drives the disagreement), then classifies the conflict. One worked example (a fictional paper pair, not one of the evaluated pairs) is included.
+- **S3, guided chain-of-thought:** expert role, XML-structured sections, decision rules that separate the conflict types, one short fictional example per type, and step-by-step reasoning in `<reasoning>` tags before the JSON answer in `<answer>` tags.
+- **S4, prompt chaining:** two calls. Step 1 extracts each paper's claim, evidence, measurement/definition and stance towards other work. Step 2 classifies the conflict using only that extraction.
+
+S3 and S4 were added after S1 and S2 all predicted `methodological_disagreement` (develop, evaluate, refine).
+Run only some strategies with `python src/run.py --strategies s3_guided_cot s4_chain`.
 
 Both strategies use exactly the same abstracts, so differences come from the prompts.
 

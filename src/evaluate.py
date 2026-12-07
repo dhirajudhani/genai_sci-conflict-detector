@@ -18,7 +18,7 @@ SCORES_PATH = ROOT / "manual_scores.json"
 TABLE_PATH = ROOT / "results_table.md"
 
 PAIRS = ["pair1", "pair2", "pair3"]
-STRATEGIES = ["s1_zero_shot", "s2_structured_fewshot"]
+STRATEGIES = ["s1_zero_shot", "s2_structured_fewshot", "s3_guided_cot", "s4_chain"]
 
 
 def load_json(path: Path):
@@ -26,16 +26,13 @@ def load_json(path: Path):
 
 
 def main() -> None:
-    scores = load_json(SCORES_PATH)
-    if scores is None:
-        scores = {
-            f"{pair}_{strategy}": {"claim_correct": None, "explanation_score_1_to_5": None, "note": ""}
-            for strategy in STRATEGIES
-            for pair in PAIRS
-        }
+    scores = load_json(SCORES_PATH) or {}
+    missing = [f"{p}_{s}" for s in STRATEGIES for p in PAIRS if f"{p}_{s}" not in scores]
+    if missing:
+        for key in missing:
+            scores[key] = {"claim_correct": None, "explanation_score_1_to_5": None, "note": ""}
         SCORES_PATH.write_text(json.dumps(scores, indent=2), encoding="utf-8")
-        print(f"Created {SCORES_PATH.name}: fill in claim_correct (true/false) and explanation scores.\n")
-
+        print(f"Added {len(missing)} entries to {SCORES_PATH.name}: fill in claim_correct and explanation scores.\n")
     rows = [
         "| Pair | Strategy | Gold type | Model type | Type correct | Claim correct | Explanation (1-5) |",
         "|---|---|---|---|---|---|---|",

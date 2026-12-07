@@ -1,0 +1,62 @@
+{
+  "pair1_s1_zero_shot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "names the real dispute and Ullman's perturbations, but frames it as an evaluation-design issue"
+  },
+  "pair2_s1_zero_shot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 5,
+    "note": "matches gold: weak single-agent baselines vs strong prompts with demonstrations"
+  },
+  "pair3_s1_zero_shot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "explanation names the metric as the cause, but the label says methodological"
+  },
+  "pair1_s2_structured_fewshot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "adds shallow pattern matching, close to gold; same framing issue as S1"
+  },
+  "pair2_s2_structured_fewshot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 5,
+    "note": "matches gold"
+  },
+  "pair3_s2_structured_fewshot": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "explanation names the metric as the cause, but the label says methodological"
+  },
+  "pair1_s3_guided_cot": {
+    "claim_correct": null,
+    "explanation_score_1_to_5": null,
+    "note": ""
+  },
+  "pair2_s3_guided_cot": {
+    "claim_correct": null,
+    "explanation_score_1_to_5": null,
+    "note": ""
+  },
+  "pair3_s3_guided_cot": {
+    "claim_correct": null,
+    "explanation_score_1_to_5": null,
+    "note": ""
+  },
+  "pair1_s4_chain": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "good; flags its own uncertainty"
+  },
+  "pair2_s4_chain": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 5,
+    "note": "best explanation; also rules out replication failure"
+  },
+  "pair3_s4_chain": {
+    "claim_correct": true,
+    "explanation_score_1_to_5": 4,
+    "note": "correct type; misses that Wei et al. already discuss the metric objection (Sec. 5.1), which is not in the abstract"
+  }
+}

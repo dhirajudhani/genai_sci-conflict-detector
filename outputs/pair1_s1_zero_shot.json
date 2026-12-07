@@ -1,0 +1,17 @@
+{
+  "pair_id": "pair1",
+  "strategy": "s1_zero_shot",
+  "model": "claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": "main",
+      "raw_response": "{\n  \"conflicting_claim\": \"Whether high performance of GPT-3.5/GPT-4 on standard false-belief tasks shows that LLMs have genuinely acquired theory of mind.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A tests LLMs on 40 classic false-belief tasks and reports near-ceiling accuracy, comparable to children, which it interprets as emergent ToM. Paper B applies small alterations to the same tasks that preserve the ToM principles (e.g., transparent containers, or a protagonist who knows the contents) and finds the models fail. It concludes that the success on the standard tasks does not reflect robust ToM, and that failure cases should outweigh average success rates. The disagreement comes from the evaluation design: standard benchmark items versus adversarial perturbations, plus differing default assumptions about how to interpret success.\"\n}"
+    }
+  ],
+  "output": {
+    "conflicting_claim": "Whether high performance of GPT-3.5/GPT-4 on standard false-belief tasks shows that LLMs have genuinely acquired theory of mind.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A tests LLMs on 40 classic false-belief tasks and reports near-ceiling accuracy, comparable to children, which it interprets as emergent ToM. Paper B applies small alterations to the same tasks that preserve the ToM principles (e.g., transparent containers, or a protagonist who knows the contents) and finds the models fail. It concludes that the success on the standard tasks does not reflect robust ToM, and that failure cases should outweigh average success rates. The disagreement comes from the evaluation design: standard benchmark items versus adversarial perturbations, plus differing default assumptions about how to interpret success."
+  },
+  "valid_conflict_type": true
+}

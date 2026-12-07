@@ -1,0 +1,30 @@
+{
+  "pair_id": "pair3",
+  "strategy": "s2_structured_fewshot",
+  "model": "claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": "main",
+      "raw_response": "{\n  \"comparison\": {\n    \"paper_a\": {\n      \"claim\": \"Large language models show emergent abilities: capabilities absent in smaller models that appear abruptly and unpredictably at larger scales, so they cannot be extrapolated from smaller models.\",\n      \"method\": \"Survey of results across model families and tasks (e.g., few-shot prompting benchmarks, BIG-Bench), plotting task performance against scale or training compute.\",\n      \"metric_or_definition\": \"An ability is emergent if it is absent in small models and present in large ones. In practice it shows up as a sharp jump from near-random to well-above-random performance, usually on accuracy-type metrics such as exact match.\"\n    },\n    \"paper_b\": {\n      \"claim\": \"Apparent emergent abilities are a mirage produced by the researcher's choice of metric, not a fundamental change in model behavior with scale.\",\n      \"method\": \"A simple mathematical model, plus re-analysis of fixed InstructGPT/GPT-3 outputs under different metrics, a BIG-Bench meta-analysis, and induced 'emergence' in vision models by choosing metrics.\",\n      \"metric_or_definition\": \"Emergence is judged by sharpness and unpredictability. Nonlinear or discontinuous metrics (exact match, multiple-choice grade) produce apparent emergence, whereas linear or continuous metrics (token edit distance, Brier score) give smooth, predictable curves.\"\n    },\n    \"driver\": \"Both start from the same model outputs. Paper A reads the sharp jumps on discontinuous metrics as a real property of scaling. Paper B attributes the same jumps to the metric and to limited statistical resolution, and shows they disappear under continuous metrics.\"\n  },\n  \"conflicting_claim\": \"Large language models acquire qualitatively new abilities abruptly and unpredictably with scale (A), versus these apparent emergent abilities are artifacts of nonlinear or discontinuous metrics and vanish under continuous metrics or better statistics (B).\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A infers emergence from sharp jumps in scaling curves measured with discontinuous metrics such as exact-match accuracy. Paper B re-analyzes the same kinds of model outputs with continuous metrics and better statistics, and finds smooth, predictable improvement. The conclusions differ because of the choice of evaluation metric and analysis method, not because the underlying model outputs differ.\"\n}"
+    }
+  ],
+  "output": {
+    "conflicting_claim": "Large language models acquire qualitatively new abilities abruptly and unpredictably with scale (A), versus these apparent emergent abilities are artifacts of nonlinear or discontinuous metrics and vanish under continuous metrics or better statistics (B).",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A infers emergence from sharp jumps in scaling curves measured with discontinuous metrics such as exact-match accuracy. Paper B re-analyzes the same kinds of model outputs with continuous metrics and better statistics, and finds smooth, predictable improvement. The conclusions differ because of the choice of evaluation metric and analysis method, not because the underlying model outputs differ."
+  },
+  "comparison": {
+    "paper_a": {
+      "claim": "Large language models show emergent abilities: capabilities absent in smaller models that appear abruptly and unpredictably at larger scales, so they cannot be extrapolated from smaller models.",
+      "method": "Survey of results across model families and tasks (e.g., few-shot prompting benchmarks, BIG-Bench), plotting task performance against scale or training compute.",
+      "metric_or_definition": "An ability is emergent if it is absent in small models and present in large ones. In practice it shows up as a sharp jump from near-random to well-above-random performance, usually on accuracy-type metrics such as exact match."
+    },
+    "paper_b": {
+      "claim": "Apparent emergent abilities are a mirage produced by the researcher's choice of metric, not a fundamental change in model behavior with scale.",
+      "method": "A simple mathematical model, plus re-analysis of fixed InstructGPT/GPT-3 outputs under different metrics, a BIG-Bench meta-analysis, and induced 'emergence' in vision models by choosing metrics.",
+      "metric_or_definition": "Emergence is judged by sharpness and unpredictability. Nonlinear or discontinuous metrics (exact match, multiple-choice grade) produce apparent emergence, whereas linear or continuous metrics (token edit distance, Brier score) give smooth, predictable curves."
+    },
+    "driver": "Both start from the same model outputs. Paper A reads the sharp jumps on discontinuous metrics as a real property of scaling. Paper B attributes the same jumps to the metric and to limited statistical resolution, and shows they disappear under continuous metrics."
+  },
+  "valid_conflict_type": true
+}

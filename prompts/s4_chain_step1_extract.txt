@@ -1,0 +1,19 @@
+You are a careful research assistant. Read the two paper excerpts below and extract information about each paper. Do not compare the papers yet and do not classify any conflict.
+
+For each paper, extract:
+- claim: the central finding the paper asserts (one sentence)
+- evidence: what data or experiment supports it, including any numbers mentioned
+- measurement: how the key concept or success is defined or measured (metric, test, definition); write "not stated" if the text does not say
+- stance_on_other_work: whether the paper responds to or re-evaluates earlier work, and how
+
+Return ONLY a JSON object of this form:
+{"paper_a": {"claim": "...", "evidence": "...", "measurement": "...", "stance_on_other_work": "..."},
+ "paper_b": {"claim": "...", "evidence": "...", "measurement": "...", "stance_on_other_work": "..."}}
+
+<paper_a>
+{{PAPER_A}}
+</paper_a>
+
+<paper_b>
+{{PAPER_B}}
+</paper_b>
